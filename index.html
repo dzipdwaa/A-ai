@@ -1,0 +1,109 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Açaí da Praça</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3e5f5;
+      color: #311b3f;
+      text-align: center;
+    }
+    header {
+      background: #4a148c;
+      color: white;
+      padding: 30px 15px;
+    }
+    h2 { color: #6a1b9a; }
+    .item {
+      background: white;
+      max-width: 300px;
+      margin: 10px auto;
+      padding: 15px;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+    .item:hover, .item:active { transform: scale(1.05); }
+    .fotos img {
+      border-radius: 15px;
+      margin: 8px;
+      transition: transform 0.3s;
+    }
+    .fotos img:hover, .fotos img:active {
+      transform: scale(1.15) rotate(3deg);
+    }
+    .fruta {
+      position: fixed;
+      top: -50px;
+      font-size: 30px;
+      pointer-events: none;
+      z-index: 10;
+      animation: cair 4s linear forwards;
+    }
+    @keyframes cair {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+    footer { padding: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍇 Açaí da Praça</h1>
+    <p>Geladinho e feito na hora!</p>
+  </header>
+
+  <h2>Nossos Potes</h2>
+  <div class="fotos">
+    <img src="LINK_DA_FOTO_1" alt="Pote de açaí" width="250">
+    <img src="LINK_DA_FOTO_2" alt="Pote de açaí" width="250">
+    <img src="LINK_DA_FOTO_3" alt="Pote de açaí" width="250">
+  </div>
+
+  <h2>Cremes de Açaí</h2>
+  <div class="item">300 ml: R$ 13,00</div>
+  <div class="item">400 ml: R$ 16,00</div>
+  <div class="item">500 ml: R$ 19,00</div>
+  <div class="item">700 ml: R$ 25,00</div>
+  <div class="item">1 litro: R$ 34,00</div>
+
+  <h2>Sucos de Açaí</h2>
+  <div class="item">300 ml: R$ 9,00</div>
+  <div class="item">500 ml: R$ 13,00</div>
+
+  <h2>Acompanhamentos</h2>
+  <div class="item">
+    <h3>Frutas</h3>
+    <p>Banana, morango, kiwi, manga e uva</p>
+  </div>
+  <div class="item">
+    <h3>Crocantes</h3>
+    <p>Granola, paçoca, amendoim, flocos de arroz e confete</p>
+  </div>
+  <div class="item">
+    <h3>Cremes</h3>
+    <p>Leite condensado, avelã, ninho e morango</p>
+  </div>
+  <div class="item">
+    <h3>Extras</h3>
+    <p>Leite em pó, bis, gotas e calda de chocolate</p>
+  </div>
+
+  <footer>Aberto todos os dias, das 14h às 22h</footer>
+
+  <script>
+    const frutas = ["🍓", "🍌", "🥝", "🥭", "🍇"];
+    for (let i = 0; i < 30; i++) {
+      const fruta = document.createElement("div");
+      fruta.className = "fruta";
+      fruta.textContent = frutas[Math.floor(Math.random() * frutas.length)];
+      fruta.style.left = Math.random() * 95 + "vw";
+      fruta.style.animationDelay = Math.random() * 3 + "s";
+      document.body.appendChild(fruta);
+      fruta.addEventListener("animationend", () => fruta.remove());
+    }
+  </script>
+</body>
+</html>
